@@ -1,42 +1,76 @@
-## 基于Spring Boot和thymeleaf后端模板引擎的仿京东商城
-### 商城技术选型
+# Phone Mall
 
-**操作系统的选择：**
+English | [简体中文](README.zh-CN.md)
 
-- 开发者使用Windows10,服务容器使用Tomcat
+A Jingdong-style e-commerce demo built with Spring Boot.
 
-**开发工具：**
+## Overview
 
-- 前端开发工具为WebStorm,配合Node.js运行
-- 后端开发工具为IDEA,使用Maven作为项目构建工具
+This repository contains two major modules:
 
-**数据库管理系统：**
+- `phone-mall`: customer-facing storefront built with Spring Boot + Thymeleaf.
+- `phone-mall-admin`: admin management system based on RuoYi (Spring Boot + Vue).
 
-- MySQL8作为主数据库服务,Redis作为缓存数据库，
-- 同时配合Navicat/RedisDesktopManager可视化数据库工具
+## Tech Stack
 
-**前台系统的技术栈：**
+### Storefront (`phone-mall`)
 
-前端：
+- **Backend:** Spring Boot, MyBatis-Plus, Lombok
+- **Frontend:** Thymeleaf, HTML5, CSS/SCSS, jQuery
+- **Database:** MySQL 8, Redis
 
-- HTML5 构建前端内容
-- CSS 构建前端样式
-- SCSS 对css语法的扩展，简化操作
-- jQuery 快速、简洁的JavaScript框架
-- Thymeleaf Java模板引擎
+### Admin (`phone-mall-admin`)
 
-后端：SpringBoot、Mybatis-Plus、lombok 简化封装实体类操作
+- **Backend:** Spring Boot, Spring Security, MyBatis-Plus
+- **Frontend:** Vue, Element-UI, Axios
 
-**后台管理系统的技术栈：**
+## Environment
 
-前端框架：
+- Java 8+
+- Maven 3.6+
+- MySQL 8+
+- Redis 6+
+- Node.js (for admin frontend development)
 
-- Vue 更简易的开发前端代码
-- Element-UI 基于vue的ui库简化开发
-- Axios 网络请求库，简化前后端分离开发
+## Quick Start
 
-后端框架：
+### 1) Initialize database
 
-- SpringBoot 快速构建后端服务
-- Spring Security 管理员用户登录的验证和鉴权
-- Mybatis-Plus 简化mybatis操作的插件
+Import SQL scripts from:
+
+- `phone-mall/sql`
+- `phone-mall-admin/sql`
+
+### 2) Configure application settings
+
+Update database/Redis settings in:
+
+- `phone-mall/src/main/resources/application.yml`
+- `phone-mall-admin/phone-admin/src/main/resources/application-druid.yml`
+
+### 3) Run storefront
+
+```bash
+cd phone-mall
+mvn spring-boot:run
+```
+
+### 4) Run admin backend
+
+```bash
+cd phone-mall-admin
+mvn -pl phone-mall-admin spring-boot:run
+```
+
+### 5) Run admin frontend (optional for development)
+
+```bash
+cd phone-mall-admin/phone-mall-ui
+npm install
+npm run dev
+```
+
+## Notes
+
+- This project is intended for learning and demo purposes.
+- You can switch to Chinese documentation via the language link at the top.
